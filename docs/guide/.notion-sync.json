@@ -19,5 +19,12 @@
     "content_hash": "89ed218bd30cf04d27ed96a6dbaded35168158c0b1cc90c2c8eae433c46df690",
     "order": 3,
     "parent_id": null
+  },
+  "429e15b4-0359-8058-b44d-c5ad1d97d40b": {
+    "file": "docs/guide/scenemakerai-기본-ui-사용-설명서.md",
+    "last_edited": "2026-12-01T02:20:00.000Z",
+    "content_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "order": 4,
+    "parent_id": null
   }
 }
