@@ -1204,3 +1204,66 @@ class TestFileAttachmentCleanup:
         os.makedirs("static/files/achievement/p"); open("static/files/achievement/p/a.pdf", "wb").write(b"x")
         n.remove_orphans(set(), {"docs/achievement/p.md"})
         assert not os.path.exists("static/files/achievement/p")
+
+
+# ── 셀·콜아웃 줄바꿈, 굵은 별표 (/docs/guide/4, 2026-12-01) ─────────────────────
+
+def _rt(text, **ann):
+    return {"plain_text": text, "annotations": ann, "href": None}
+
+
+def _table(*rows, row_header=False):
+    return {
+        "type": "table",
+        "table": {"has_column_header": True, "has_row_header": row_header},
+        "_children": [{"type": "table_row", "table_row": {"cells": list(r)}} for r in rows],
+    }
+
+
+class TestTableCellLineBreak:
+
+    def test_gfm_cell_newline_becomes_br(self):
+        """GFM 셀은 한 줄이어야 하므로 줄바꿈을 <br> 로 옮긴다 — 공백으로 바꾸면 항목이 한 줄로 붙는다."""
+        md = n.block_to_markdown(_table(
+            [[_rt("옵션")]],
+            [[_rt("  • "), _rt("장소", bold=True), _rt(": 김부장의 집\n  • "), _rt("장면 수", bold=True)]],
+        ), "p", [0])
+        assert md == "| 옵션 |\n| --- |\n| • **장소** : 김부장의 집<br>• **장면 수** |\n\n"
+
+    def test_gfm_cell_code_newline_stays_space(self):
+        """코드 스팬 안의 <br> 은 글자로 보이므로 공백을 유지한다."""
+        md = n.block_to_markdown(_table([[_rt("h")]], [[_rt("a\nb", code=True)]]), "p", [0])
+        assert "| `a b` |" in md
+
+    def test_gfm_cell_outer_newlines_dropped(self):
+        md = n.block_to_markdown(_table([[_rt("h")]], [[_rt("\n값\n")]]), "p", [0])
+        assert "| 값 |" in md
+
+    def test_html_cell_newline_becomes_br(self):
+        md = n.block_to_markdown(_table([[_rt("h")]], [[_rt("가\n\n나")]], row_header=True), "p", [0])
+        assert "<th>가<br><br>나</th>" in md
+
+
+class TestCalloutLineBreak:
+
+    def test_callout_newline_is_hard_break(self):
+        md = n.block_to_markdown({
+            "type": "callout",
+            "callout": {"rich_text": [_rt("첫 줄\n둘째 줄")], "color": "green_background",
+                        "icon": {"type": "emoji", "emoji": "🎬"}},
+        }, "p", [0])
+        assert md == ":::tip\n🎬 첫 줄  \n둘째 줄\n:::\n\n"
+
+
+class TestAsteriskInsideEmphasis:
+
+    def test_bold_asterisk_alone(self):
+        """굵은 '*' 를 그대로 감싸면 '*****' 가 되어 글자로 보인다."""
+        assert n.extract_text_from_rich_text([_rt("("), _rt("*", bold=True), _rt(" 표시는 필수)")]) \
+            == r"(**\*** 표시는 필수)"
+
+    def test_bold_text_ending_with_asterisk(self):
+        assert n.extract_text_from_rich_text([_rt("인물*", bold=True)]) == r"**인물\***"
+
+    def test_plain_asterisk_untouched(self):
+        assert n.extract_text_from_rich_text([_rt("a * b")]) == "a * b"

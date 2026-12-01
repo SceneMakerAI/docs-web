@@ -389,6 +389,8 @@ def extract_text_from_rich_text(rich_text_list):
                 leading = plain[:len(plain) - len(plain.lstrip())]
                 trailing = plain[len(plain.rstrip()):]
                 core = plain.strip()
+                if ann.get("bold") or ann.get("italic"):
+                    core = core.replace("*", r"\*")  # 강조 마커와 붙으면 '*****' 처럼 글자로 보인다
                 if ann.get("bold") and ann.get("italic"):
                     core = f"***{core}***"
                 elif ann.get("bold"):
@@ -517,6 +519,12 @@ def indent_md(text, prefix="  "):
     return "\n".join(prefix + line if line.strip() else line for line in lines) + "\n"
 
 
+def _gfm_cell(text):
+    """GFM 셀은 한 줄이어야 하므로 줄바꿈을 <br> 로 바꾼다. 코드 스팬 안에서는 <br> 이 글자로 보여 공백으로 둔다."""
+    text = re.sub(r"`[^`]+`", lambda m: m.group(0).replace("\n", " "), text.strip())
+    return re.sub(r"[ \t]*\n[ \t]*", "<br>", text)
+
+
 def block_to_markdown(block, slug, image_counter, item_num=1):
     b_type = block["type"]
     children = block.get("_children", [])
@@ -566,7 +574,7 @@ def block_to_markdown(block, slug, image_counter, item_num=1):
                     is_th = is_col_header_row or (row_header and j == 0)
                     tag = "th" if is_th else "td"
                     bg = _get_cell_bg(cell)
-                    text = _rich_text_to_html(cell)
+                    text = _rich_text_to_html(cell).strip("\n").replace("\n", "<br>")
                     attr = f' data-notion-bg="{bg}"' if bg else ""
                     lines.append(f"<{tag}{attr}>{text}</{tag}>")
                 lines.append("</tr></thead>" if is_col_header_row else "</tr>")
@@ -576,7 +584,7 @@ def block_to_markdown(block, slug, image_counter, item_num=1):
         for i, row in enumerate(children):
             cells = row.get("table_row", {}).get("cells", [])
             row_text = " | ".join(
-                extract_text_from_rich_text(cell).replace("\n", " ")
+                _gfm_cell(extract_text_from_rich_text(cell))
                 for cell in cells
             )
             lines.append(f"| {row_text} |")
@@ -649,7 +657,7 @@ def block_to_markdown(block, slug, image_counter, item_num=1):
             icon_data = callout_data.get("icon", {})
             emoji = icon_data.get("emoji", "")
             prefix = f"{emoji} " if emoji else ""
-            inner = f"{prefix}{content}"
+            inner = f"{prefix}{content}".replace("\n", "  \n")
             if child_md:
                 inner += "\n\n" + child_md.rstrip("\n")
             return f":::{admonition}\n{inner}\n:::\n\n"
