@@ -891,3 +891,11 @@ def test_translate_file_keeps_html_table_cell_line_breaks(tmp_path, monkeypatch)
     T.translate_file(str(kr), {})
     assert not any("<br>" in t for t in sent)
     assert "<td>A<br>B</td>" in out.read_text(encoding="utf-8")
+
+
+def test_protect_file_cards_covers_callout_icon():
+    """아이콘 div 도 번역에 보내지 않고 원래 줄 배치로 되돌린다."""
+    body = ':::warning\n<div class="notion-callout-icon">⚠️</div>\n\n- 항목\n:::\n'
+    protected, store = T._protect_file_cards(body)
+    assert "notion-callout-icon" not in protected
+    assert T._restore_file_cards(protected, store) == body

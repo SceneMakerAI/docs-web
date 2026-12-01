@@ -1228,7 +1228,7 @@ class TestTableCellLineBreak:
             [[_rt("옵션")]],
             [[_rt("  • "), _rt("장소", bold=True), _rt(": 김부장의 집\n  • "), _rt("장면 수", bold=True)]],
         ), "p", [0])
-        assert md == "| 옵션 |\n| --- |\n| • **장소** : 김부장의 집<br>• **장면 수** |\n\n"
+        assert md == "| 옵션 |\n| --- |\n| • **장소**: 김부장의 집<br>• **장면 수** |\n\n"
 
     def test_gfm_cell_code_newline_stays_space(self):
         """코드 스팬 안의 <br> 은 글자로 보이므로 공백을 유지한다."""
@@ -1293,3 +1293,62 @@ class TestQuoteAndListLineBreak:
 
     def test_to_do(self):
         assert self._md("to_do", checked=False) == "- [ ] 첫 줄  \n  둘째 줄\n\n"
+
+
+# ── 강조 뒤 공백, 빈 콜아웃 아이콘 (/docs/guide/4, 2026-12-01) ─────────────────
+
+class TestInlineSpacing:
+
+    @pytest.mark.parametrize("parts, expected", [
+        ([_rt("함께 선택", bold=True), _rt("해서")], "**함께 선택**해서"),
+        ([_rt("예: "), _rt("드라마", bold=True), _rt(")")], "예: **드라마**)"),
+        ([_rt("01화", code=True), _rt(")")], "`01화`)"),
+        ([_rt("가"), _rt("나", bold=True)], "가**나**"),
+        ([_rt("가"), _rt("나")], "가나"),
+    ])
+    def test_no_space_added(self, parts, expected):
+        assert n.extract_text_from_rich_text(parts) == expected
+
+    def test_link_followed_by_text(self):
+        link = {**_rt("문서"), "href": "https://a.b"}
+        assert n.extract_text_from_rich_text([link, _rt("를 참고")]) == "[문서](https://a.b)를 참고"
+
+    @pytest.mark.parametrize("parts, expected", [
+        ([_rt("길이(초)", bold=True), _rt("를")], "<strong>길이(초)</strong>를"),
+        ([_rt("길이"), _rt("(초)", bold=True), _rt(" 끝")], "길이<strong>(초)</strong> 끝"),
+        ([_rt("(초)", italic=True), _rt("를")], "<em>(초)</em>를"),
+        ([_rt("(초)", strikethrough=True), _rt("를")], "<del>(초)</del>를"),
+    ])
+    def test_marker_that_commonmark_cannot_close_uses_html(self, parts, expected):
+        """문장부호로 끝난 강조 뒤에 글자가 바로 오면 '**' 가 닫히지 않는다."""
+        assert n.extract_text_from_rich_text(parts) == expected
+
+    def test_punctuation_edge_followed_by_punctuation_keeps_marker(self):
+        assert n.extract_text_from_rich_text([_rt("(초)", bold=True), _rt(", 끝")]) == "**(초)**, 끝"
+
+    @pytest.mark.parametrize("parts, expected", [
+        ([_rt("a", code=True), _rt("b", code=True)], "`a` `b`"),
+        ([_rt("가", bold=True), _rt("나", italic=True)], "**가** *나*"),
+    ])
+    def test_adjacent_markers_keep_space(self, parts, expected):
+        assert n.extract_text_from_rich_text(parts) == expected
+
+
+class TestEmptyCalloutIcon:
+
+    @staticmethod
+    def _callout(text):
+        return n.block_to_markdown({
+            "type": "callout",
+            "callout": {"rich_text": [_rt(text)] if text else [], "color": "orange_background",
+                        "icon": {"type": "emoji", "emoji": "⚠️"}},
+            "_children": [{"type": "bulleted_list_item",
+                           "bulleted_list_item": {"rich_text": [_rt("항목")]}}],
+        }, "p", [0])
+
+    def test_icon_sits_beside_children(self):
+        assert self._callout("") == \
+            ':::warning\n<div class="notion-callout-icon">⚠️</div>\n\n- 항목\n:::\n\n'
+
+    def test_callout_with_text_unchanged(self):
+        assert self._callout("본문") == ":::warning\n⚠️ 본문\n\n- 항목\n:::\n\n"

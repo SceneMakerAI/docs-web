@@ -162,6 +162,15 @@ h1 {
   display: none;
 }
 
+/* 본문 없이 하위 블록만 있는 콜아웃 — Notion 처럼 아이콘을 왼쪽에 나란히 둔다 */
+.notion-callout-icon {
+  float: left;
+}
+
+.notion-callout-icon ~ * {
+  display: flow-root;
+}
+
 /* ─────────── Blockquote: Notion 인용(quote) 스타일 ─────────── */
 /* callout은 :::admonition으로 분리됨 — blockquote는 순수 인용만 */
 .markdown blockquote {

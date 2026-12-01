@@ -18,6 +18,7 @@ import hashlib
 import html as _html
 import os
 import re
+import unicodedata
 import sys
 import json
 import requests
@@ -371,12 +372,25 @@ def get_page_blocks(page_id):
     return blocks
 
 
+def _is_punct(ch):
+    return unicodedata.category(ch)[0] in "PS"
+
+
+def _marker_unsafe(inner, outer):
+    """CommonMark 강조 마커 안쪽이 문장부호이고 바깥이 글자면 마커가 열리거나 닫히지 않는다."""
+    return bool(outer) and _is_punct(inner) and not outer.isspace() and not _is_punct(outer)
+
+
 def extract_text_from_rich_text(rich_text_list):
-    parts = []
+    plains = []
     for text in rich_text_list:
         plain = text["plain_text"]
         while (unescaped := _html.unescape(plain)) != plain:  # 이중 인코딩(&amp;gt; 등) 완전 복원
             plain = unescaped
+        plains.append(plain)
+
+    parts = []
+    for i, (text, plain) in enumerate(zip(rich_text_list, plains)):
         ann = text.get("annotations", {})
         href = text.get("href")
 
@@ -389,29 +403,26 @@ def extract_text_from_rich_text(rich_text_list):
                 leading = plain[:len(plain) - len(plain.lstrip())]
                 trailing = plain[len(plain.rstrip()):]
                 core = plain.strip()
+                before = "" if leading or href else "".join(plains[:i])[-1:]
+                after = "" if trailing or href else "".join(plains[i + 1:])[:1]
+                use_html = _marker_unsafe(core[0], before) or _marker_unsafe(core[-1], after)
                 if ann.get("bold") or ann.get("italic"):
                     core = core.replace("*", r"\*")  # 강조 마커와 붙으면 '*****' 처럼 글자로 보인다
-                if ann.get("bold") and ann.get("italic"):
-                    core = f"***{core}***"
-                elif ann.get("bold"):
-                    core = f"**{core}**"
-                elif ann.get("italic"):
-                    core = f"*{core}*"
-                if ann.get("strikethrough"):
-                    core = f"~~{core}~~"
+                for key, marker, tag in (("italic", "*", "em"), ("bold", "**", "strong"),
+                                         ("strikethrough", "~~", "del")):
+                    if ann.get(key):
+                        core = f"<{tag}>{core}</{tag}>" if use_html else f"{marker}{core}{marker}"
                 formatted = leading + core + trailing
 
         parts.append(f"[{formatted}]({_resolve_notion_href(href)})" if href else formatted)
 
     result = ""
     for part in parts:
-        if result and result[-1] not in (" ", "\n") and part and part[0] not in (" ", "\n"):
-            if result.endswith(")") or result[-1].isalnum() or result[-1] in ("`", "*", "~"):
-                result += " "
+        # 마커끼리 붙으면('**가***나*') 서로 섞인다
+        if result and part and result[-1] in "`*~" and part[0] in "`*~":
+            result += " "
         result += part
     return result
-
-
 
 
 def download_image(url: str, slug: str, index: int) -> str:
@@ -663,6 +674,8 @@ def block_to_markdown(block, slug, image_counter, item_num=1):
             prefix = f"{emoji} " if emoji else ""
             inner = f"{prefix}{content}".replace("\n", "  \n")
             if child_md:
+                if emoji and not content:
+                    inner = f'<div class="notion-callout-icon">{emoji}</div>'
                 inner += "\n\n" + child_md.rstrip("\n")
             return f":::{admonition}\n{inner}\n:::\n\n"
         elif b_type == "toggle":
