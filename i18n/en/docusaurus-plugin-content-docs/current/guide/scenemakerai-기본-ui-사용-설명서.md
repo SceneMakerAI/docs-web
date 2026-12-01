@@ -89,7 +89,7 @@ Once you open a group, there are two actions you can take.
 | **Free-form** | When freely searching for specific scenes using sentences (Choose this if you’re unsure) | “The scene where the two characters first meet” |
 | **Compilation** | When grouping scenes by a specific theme | Character highlights, plot summaries (binge-watching guides) |
 | **Remix / Short-Form** | When creating short, impactful videos | 45-second trailers, teasers |
-| **Advertising** | When finding segments suitable for ads | “3 segments suitable for alcohol ads” |
+| **Advertising** | When finding segments suitable for ads | "3 segments suitable for alcohol ads" |
 
 #### Collections
 
@@ -102,24 +102,15 @@ This feature lets you group scenes by theme. Tap the tab, select one of the thre
 
 :::
 
-| Type | What it creates | Options |
+| Type | What to Create | Options |
 | --- | --- | --- |
-| **Binge-Watching Guide** | A summary that follows the episode plots in order (if only Episode 1 is selected, it’s an episode summary) | • **Prompt**: Desired story (e.g., “Plot involving Manager Kim and his daughter Kim Min-ji”)<br>
-• **Structure\***: A concise, complete summary of the entire story / Only key events in <br>
-cause→effect order• **Total Runtime**: in minutes; leave blank for no limit |
-| **Character Highlights** | Only scenes centered on the selected characters | • **Characters\*** : Select from the list (multiple allowed; enter manually if none available)<br>
-• **Locations** : e.g., Manager Kim’s house, underground parking garage•<br>
-**Action/Situation**: e.g., fight, confession, drinking <br>
-party• **Number of Scenes per Episode**•<br>
-**Total Running Time** |
-| **Emotional Focus** | Collection of scenes where one emotion is most prominent | • **Emotion\***: Moving / Sad / Exciting / Tense / Funny / Angry / <br>
-Cathartic• **Character**: <br>
-Narrow down to a specific character• **Number of Scenes**•<br>
-**Total Running Time** |
+| **Binge-Watching Guide** | A summary that follows the episode plots in order (if you select only Episode 1, it’s an episode summary) | • **Prompt**: Desired story (e.g., “Plot of Manager Kim and Kim Min-ji”)<br>• **Structure\*** : Concise summary of the entire story with no omissions / Key events only, presented in cause→effect order<br>• **Total Runtime**: In minutes; leave blank for no limit |
+| **Character Highlights** | Scenes centered on selected characters only | • **Characters\***: Select from list (multiple allowed; enter manually if none available)<br>• **Location**: e.g., Manager Kim’s house, underground parking garage<br>• **Action/Situation**: e.g., fight, confession, drinking party<br>• **Number of Scenes per Episode**<br>• **Total Running Time** |
+| **Emotional Monitor** | A collection of scenes where one emotion is most prominent | • **Emotion\***: Moving / Sad / Exciting / Tense / Funny / Angry / Cathartic<br>• **Character**: Narrow down to a specific character<br>• **Number of Scenes**<br>• **Total Running Time** |
 
 #### Remix / Short-Form
 
-This is a compilation format for creating short, impactful videos (such as previews and teasers). Unlike “Compilation,” it is created by specifying **the length of each cut and the total runtime (in seconds)**.
+This is a compilation designed to create short, impactful videos (such as previews and teasers). Unlike the “Compilation” format, it is created by specifying **the length of each cut and the total runtime (in seconds)**.
 
 :::note
 📸 ① Remix/Short-Form tab ② Trailer)
@@ -128,27 +119,23 @@ This is a compilation format for creating short, impactful videos (such as previ
 
 :::
 
-| Type | What to Create | Options |
+| Type | What it creates | Options |
 | --- | --- | --- |
-| **Trailer** | A preview that condenses the plot and key appeal | • **Prompt**: Scenes and mood you want to include (e.g., “A teaser that piques curiosity with fight scenes and tearful moments”)<br>
-• **Cut (Scene) Length\*** : Seconds per scene (default 7 seconds)<br>
-• **Total Length\*** : Total seconds (default 60 seconds) |
-| **Main Character Short-Form** | A teaser that strings together one shot per event from the selected character’s story | • **Prompt**: e.g., “With a scene of a bright smile”•<br>
-**Main Character\*** : Select a character (if multiple, they will be combined)<br>
-• **Clip Length\*** / **Total Length\*** |
+| **Trailer** | A preview that condenses the plot and key appeal | • **Prompt**: Scenes and moods you want to include (e.g., “A teaser that piques curiosity with a physical fight and a tearful scene”)<br>• **Cut (Scene) Length\*** : Seconds per scene (default 7 seconds)<br>• **Total Length\*** : Total seconds (default 60 seconds) |
+| **Main Character Short-Form** | A teaser that strings together one shot per event from the selected character’s story | • **Prompt** : e.g., “With a scene of a bright smile”<br>• **Main Character\*** : Select a character (if multiple, they will be combined)<br>• **Shot Length\*** / **Total Length\*** |
 
 :::info
-💡 The list of characters and locations is automatically generated by AI based on video analysis. If you can’t find the name you’re looking for, click **+More** or enter it manually.
+💡 The list of characters and locations is automatically generated by the AI analyzing the video. If you can’t find the name you’re looking for, click **+More** or enter it manually.
 :::
 
 :::tip
-🎬 **Multiple videos at once:** You can create compilations, remixes, or short-form videos by **selecting multiple episodes together**.  
+🎬 **Multiple videos at once:** You can create “Compilations,” “Remixes,” or “Short-form” videos by **selecting multiple episodes together**.  
 Example) From all episodes 1–10 of *Manager Kim*: “Manager Kim action scenes, 1 per episode”  
-⚠️ **You cannot select multiple baseball games at once.** Please select games one at a time.
+⚠️ **You cannot select multiple baseball games at once.** Please select one game at a time.
 :::
 
 :::warning
-⚠️ **What if you see “No scenes matching the criteria”?** Broaden your search query or add more source videos, then **re-compile** the playlist.
+⚠️ **What if you see “No scenes matching the criteria”?** Broaden your search query or add more videos to **re-compile** the playlist.
 :::
 
 ---
@@ -204,7 +191,7 @@ There are **two ways** to upload videos.
 #### What happens after uploading?
 
 - Once the upload is complete, **AI analysis will start automatically**.
-- You can only schedule the video after the analysis is complete. Check the progress under **Tasks** in the left menu.
+- You can only schedule the video once the analysis is complete. Check the progress under **Tasks** in the left menu.
 
 :::warning
 ⚠️ 
