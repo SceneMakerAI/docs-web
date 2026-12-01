@@ -843,3 +843,51 @@ def test_translate_file_translates_title_with_trailing_newline(tmp_path, monkeyp
 
     en = out.read_text(encoding="utf-8")
     assert 'title: "2026 ADIP Paper Presentation (SPIE)"\n' in en
+
+
+def test_translate_file_keeps_table_cell_line_breaks(tmp_path, monkeypatch):
+    """표 셀의 <br> 을 글머리째 placeholder 로 감춘다 — 그대로 보내면 DeepL 이 <br> 뒤에서
+    줄을 바꿔 행을 끊고 '•' 를 앞 항목 끝으로 옮긴다 (/en/docs/guide/4, 2026-12-01)."""
+    kr = tmp_path / "post.md"
+    kr.write_text('---\ntitle: "설명서"\n---\n\n| 옵션 |\n| --- |\n| • **장소** : 집<br>• **길이** : 초<br>끝 |\n\n본문<br>다음\n',
+                  encoding="utf-8")
+    out = tmp_path / "en.md"
+    sent = []
+
+    def fake_deepl(text):
+        sent.append(text)
+        # splitting_tags 응답처럼 placeholder 앞뒤에 공백·빈 줄을 넣는다
+        text = re.sub(r'(<x id="BR\d+"/>)', r' \n\n\1\n\n ', text)
+        for ko, en in (("설명서", "Guide"), ("옵션", "Options"), ("장소", "Place"), ("집", "home"),
+                       ("길이", "Length"), ("초", "sec"), ("끝", "end"), ("본문", "Body"), ("다음", "next")):
+            text = text.replace(ko, en)
+        return text
+
+    monkeypatch.setattr(T, "translate_with_deepl", fake_deepl)
+    monkeypatch.setattr(T, "translate_with_deepl_plain", fake_deepl)
+    monkeypatch.setattr(T, "kr_to_en_path", lambda p: str(out))
+    T.translate_file(str(kr), {})
+
+    assert not any("<br>•" in s for s in sent)
+    en = out.read_text(encoding="utf-8")
+    assert "| • **Place** : home<br>• **Length** : sec<br>end |\n" in en
+    assert "Body<br>next" in en      # 표 밖 <br> 은 건드리지 않는다
+
+
+def test_translate_file_keeps_html_table_cell_line_breaks(tmp_path, monkeypatch):
+    kr = tmp_path / "post.md"
+    kr.write_text('---\ntitle: "설명서"\n---\n\n<table>\n<tbody>\n<tr>\n<td>가<br>나</td>\n</tr>\n</tbody></table>\n',
+                  encoding="utf-8")
+    out = tmp_path / "en.md"
+    sent = []
+
+    def fake(t):
+        sent.append(t)
+        return re.sub(r'(<x id="BR\d+"/>)', r'\n\n\1\n\n', t).replace("가", "A").replace("나", "B")
+
+    monkeypatch.setattr(T, "translate_with_deepl", fake)
+    monkeypatch.setattr(T, "translate_with_deepl_plain", fake)
+    monkeypatch.setattr(T, "kr_to_en_path", lambda p: str(out))
+    T.translate_file(str(kr), {})
+    assert not any("<br>" in t for t in sent)
+    assert "<td>A<br>B</td>" in out.read_text(encoding="utf-8")
