@@ -102,7 +102,7 @@ def _protect_file_cards(body):
         store[key] = m.group(0)
         return key
 
-    protected = re.sub(r'\n?[ \t]*<div class="notion-file">.*?</div>\n*', _sub, body)
+    protected = re.sub(r'\n?[ \t]*<div class="notion-(?:file|callout-icon)">.*?</div>\n*', _sub, body)
     return protected, store
 
 
