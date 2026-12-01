@@ -1267,3 +1267,29 @@ class TestAsteriskInsideEmphasis:
 
     def test_plain_asterisk_untouched(self):
         assert n.extract_text_from_rich_text([_rt("a * b")]) == "a * b"
+
+
+class TestQuoteAndListLineBreak:
+
+    @staticmethod
+    def _md(btype, children=None, **extra):
+        block = {"type": btype, btype: {"rich_text": [_rt("첫 줄\n둘째 줄")], **extra}}
+        if children:
+            block["_children"] = children
+        return n.block_to_markdown(block, "p", [0], 1)
+
+    def test_quote(self):
+        assert self._md("quote") == "> 첫 줄  \n> 둘째 줄\n\n"
+
+    def test_quote_with_children(self):
+        child = {"type": "paragraph", "paragraph": {"rich_text": [_rt("자식")]}}
+        assert self._md("quote", [child]) == "> 첫 줄  \n> 둘째 줄\n>\n> 자식\n\n"
+
+    def test_bulleted_list_item(self):
+        assert self._md("bulleted_list_item") == "- 첫 줄  \n  둘째 줄\n\n"
+
+    def test_numbered_list_item(self):
+        assert self._md("numbered_list_item") == "1. 첫 줄  \n   둘째 줄\n\n"
+
+    def test_to_do(self):
+        assert self._md("to_do", checked=False) == "- [ ] 첫 줄  \n  둘째 줄\n\n"

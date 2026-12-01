@@ -633,16 +633,20 @@ def block_to_markdown(block, slug, image_counter, item_num=1):
                 if not nested:
                     return hoisted
                 safe = "&nbsp;"
+            safe = safe.replace("\n", "  \n  ")
             item = f"- {safe}\n{indent_md(nested)}\n" if nested else f"- {safe}\n\n"
             return item + hoisted
         elif b_type == "numbered_list_item":
             nested, hoisted = render_children_hoist_images()
+            content = content.replace("\n", "  \n   ")
             item = f"{item_num}. {content}\n{indent_md(nested, '   ')}\n" if nested else f"{item_num}. {content}\n\n"
             return item + hoisted
         elif b_type == "to_do":
             checked = "[x]" if block["to_do"]["checked"] else "[ ]"
+            content = content.replace("\n", "  \n  ")
             return f"- {checked} {content}\n\n" + child_md
         elif b_type == "quote":
+            content = content.replace("\n", "  \n> ")
             if child_md:
                 child_quoted = "\n".join(
                     f"> {line}" if line.strip() else ">"
