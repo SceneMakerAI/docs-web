@@ -115,6 +115,28 @@ def _restore_file_cards(body, store):
                   lambda m: store.get(m.group(1), m.group(0)), body)
 
 
+def _protect_cell_breaks(body):
+    """표 줄(GFM '|' · HTML <td>/<th>)의 <br> 을 뒤따르는 글머리째 placeholder 로 감춘다.
+
+    그대로 보내면 DeepL 이 <br> 뒤에서 줄을 바꿔 행을 끊고 '•' 를 앞 항목 끝으로 옮긴다.
+    """
+    store = {}
+
+    def _sub(m):
+        key = f'<x id="BR{len(store)}"/>'
+        store[key] = m.group(0)
+        return key
+
+    def _line(m):
+        return re.sub(r'<br ?/?>(?:[ \t]*•[ \t]*)?', _sub, m.group(0))
+
+    return re.sub(r'(?m)^(?:\||<t[dh][ >]).*$', _line, body), store
+
+
+def _restore_cell_breaks(body, store):
+    return re.sub(r'\s*(<x id="BR\d+"/>)\s*', lambda m: store.get(m.group(1), m.group(0)), body)
+
+
 def _protect_blockquotes(body):
     """blockquote '> ' 마커를 placeholder 태그로 보호.
 
@@ -782,6 +804,7 @@ def translate_file(kr_path, hashes):
     # path segments nor relocate the closing ) onto a new line (breaks the image)
     body_protected, _img_store = _protect_images(body_protected)
     body_protected, _file_store = _protect_file_cards(body_protected)
+    body_protected, _br_store = _protect_cell_breaks(body_protected)
     _standalone_imgs = {k for k in _img_store
                         if re.search(rf'(?m)^{re.escape(k)}[ \t]*$', body_protected)}
     # 코드블록 placeholder('__CODE0__')는 DeepL 에게 일반 단어라 문장에 섞이고 구분선과
@@ -798,6 +821,7 @@ def translate_file(kr_path, hashes):
 
     body_protected = re.sub(r'(?m)^(<!--.*?-->)[ \t]*$', _protect_cmt, body_protected)
     translated = translate_with_deepl(body_protected) if body_no_inline.strip() else body_protected
+    translated = _restore_cell_breaks(translated, _br_store)
     # splitting_tags 를 쓰면 DeepL 이 placeholder 앞뒤 빈 줄을 먹는다 — 독립 블록으로 되돌린다.
     translated = re.sub(r'\n*([ \t]*)<x id="CODE(\d+)"/>[ \t]*\n*', r'\n\n\1__CODE\2__\n\n', translated)
     for _key, _cmt in _cmt_store.items():
