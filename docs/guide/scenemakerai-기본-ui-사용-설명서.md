@@ -4,7 +4,7 @@ title: "SceneMakerAI 기본 UI 사용 설명서"
 sidebar_position: 4
 slug: "4"
 last_update:
-  date: 2026-12-01
+  date: 2026-12-02
 ---
 
 SceneMaker는 **방송 영상에서 원하는 장면을 문장 한 줄로 찾아 모아주는 도구**입니다.  
