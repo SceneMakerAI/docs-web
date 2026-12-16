@@ -3,7 +3,7 @@ title: "SceneMakerAI Basic UI User Guide"
 sidebar_position: 4
 slug: "4"
 last_update:
-  date: 2026-12-01
+  date: 2026-12-02
 ---
 
 SceneMaker is a **tool that finds and collects specific scenes from broadcast videos using just a single sentence**.  
