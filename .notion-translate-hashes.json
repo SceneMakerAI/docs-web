@@ -268,10 +268,10 @@
     "frontmatter_hash": "a4cab74a5f371f3e9a824034dd2fb83f513836268dd8031a10962c047f99911b"
   },
   "docs/achievement/오픈소스-기여.md": {
-    "body_hash": "b0d71bba7f92eaf62cb3f9ef9250ac2dd52f4dc1375e20942898941494f762b9",
+    "body_hash": "ce235da7accf813a64411846033188fb6273e574614ff291219b61a61170ec71",
     "slug": "3",
     "sidebar_position": "3",
-    "frontmatter_hash": "15b0dd0c7c66b1f07b467a4f4105ad0cf94811d9920dd2fa055daec1baa14d56"
+    "frontmatter_hash": "aec6ff4d170761b9fa40c72173821a0107b224d29d90c9e87d73b7021b167446"
   },
   "docs/achievement/제목없음.md": {
     "body_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -416,5 +416,11 @@
     "slug": "4",
     "sidebar_position": "4",
     "frontmatter_hash": "70d4e606ff5f3e85037941abee3b6c738239b66017e0c5bd98587d0b6c27d2c3"
+  },
+  "docs/about/커뮤니티-협업활동-기술블로그-현황.md": {
+    "body_hash": "ced64b7b60d26c57c935d5cf0c5fa4f775d486010e43c7cca7a83cb5a6fb9090",
+    "slug": "2",
+    "sidebar_position": "2",
+    "frontmatter_hash": "11ad02e281a3d87658979711546967c7cc0a3b93ebd60addd4257731ef65b708"
   }
 }
