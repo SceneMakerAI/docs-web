@@ -15,8 +15,8 @@
   },
   "402e15b4-0359-80ae-84f4-cea9818dbf6f": {
     "file": "docs/achievement/오픈소스-기여.md",
-    "last_edited": "2026-12-16T09:44:00.000Z",
-    "content_hash": "b0d71bba7f92eaf62cb3f9ef9250ac2dd52f4dc1375e20942898941494f762b9",
+    "last_edited": "2026-12-17T05:51:00.000Z",
+    "content_hash": "ce235da7accf813a64411846033188fb6273e574614ff291219b61a61170ec71",
     "order": 3,
     "parent_id": null
   },
@@ -39,6 +39,13 @@
     "last_edited": "2026-11-18T06:45:00.000Z",
     "content_hash": "cd0abe8c6fc6629ca63b17b40e60ad0ca27b762faba877ac3fce98236b945c77",
     "order": 6,
+    "parent_id": null
+  },
+  "439e15b4-0359-80cf-9caf-ef34b8f528b2": {
+    "file": "docs/achievement/커뮤니티-협업활동-기술블로그-현황.md",
+    "last_edited": "2026-12-17T05:55:00.000Z",
+    "content_hash": "ced64b7b60d26c57c935d5cf0c5fa4f775d486010e43c7cca7a83cb5a6fb9090",
+    "order": 7,
     "parent_id": null
   }
 }
