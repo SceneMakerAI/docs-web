@@ -5,5 +5,12 @@
     "content_hash": "7a6d985704e8f50a94e503b2e7b46b86c538478a0cc0fc58ac1ab541f8e27fbe",
     "order": 1,
     "parent_id": null
+  },
+  "439e15b4-0359-80cf-9caf-ef34b8f528b2": {
+    "file": "docs/about/커뮤니티-협업활동-기술블로그-현황.md",
+    "last_edited": "2026-12-17T06:35:00.000Z",
+    "content_hash": "ced64b7b60d26c57c935d5cf0c5fa4f775d486010e43c7cca7a83cb5a6fb9090",
+    "order": 2,
+    "parent_id": null
   }
 }
