@@ -161,7 +161,7 @@ docs-web/
 ├── scripts/
 │   ├── notion_to_md.py       # Notion → docs/·blog/ 변환 핵심 스크립트
 │   ├── translate_to_en.py    # docs/·blog/ KR → DeepL → i18n/en/ EN 번역 스크립트
-│   ├── md_to_notion.py       # docs/ → Notion 역업로드 (md-to-notion.yml 용)
+│   ├── md_to_notion.py       # docs/ → Notion 역업로드 (워크플로 폐지, contrib_sync.py 가 import)
 │   ├── contrib_sync.py       # GitHub 기여(PR·Issue·Discussion) ↔ Notion 기여 표: 상태 동기화·행 등록
 │   ├── server-sync.sh        # 서버 crontab 진입점 (pull→sync→commit→push)
 │   ├── sync-local.sh         # 로컬에서 전체 섹션 수동 동기화
@@ -171,7 +171,6 @@ docs-web/
 └── .github/workflows/
     ├── deploy.yml
     ├── monthly-translate.yml  # 매월 1일 EN 번역 자동 실행
-    ├── md-to-notion.yml
     ├── merge-develop.yml
     ├── pr-build.yml
     └── sync-develop.yml
@@ -261,7 +260,6 @@ docs/poc/vision-bench/child.md  (slug: "1")  →  /docs/poc/vision-bench/1
 | `monthly-translate.yml` | 매월 1일 KST 11:00 / 수동 | KR docs·blog → DeepL → `i18n/en/` 번역, main에 커밋        |
 | `sync-develop.yml`      | 매일 KST 03:00         | main 콘텐츠를 develop으로 머지 (`.notion-sync.json` 충돌 자동 해소) |
 | `merge-develop.yml`     | 매일 KST 11:00         | develop 코드 변경을 main으로 머지 (콘텐츠 디렉토리 제외, 빌드 게이트 포함)     |
-| `md-to-notion.yml`      | `docs/**/*.md` push  | 수동 편집된 md → Notion DB 역업로드                            |
 | `pr-build.yml`          | main·develop PR      | 프로덕션 빌드 검증 (깨진 링크·MDX 오류 차단)                          |
 
 
@@ -270,17 +268,8 @@ docs/poc/vision-bench/child.md  (slug: "1")  →  /docs/poc/vision-bench/1
 ### 커밋 메시지 태그 규칙
 
 
-| 태그                 | 효과                    |
-| ------------------ | --------------------- |
-| `[skip-notion]`    | `md-to-notion.yml` 스킵 |
-| 커미터가 `server-cron` | `md-to-notion.yml` 스킵 |
-
-
-`[skip-notion]` **필수 상황:** Notion에서 내려받은 내용을 다시 올리면 무한 루프가 된다.
-
-- 서버 crontab 커밋 → 자동 부여됨
-- Claude가 수동 커밋할 때 `.notion-sync.json`·`docs/` Notion 원본 포함 시 → 반드시 추가
-- `design → main` 등 머지 커밋이 `docs/` 파일 포함 시 → 머지 커밋 메시지에도 추가
+> 2026-12-17 `md-to-notion.yml`(md → Notion 역업로드)을 지웠다. 동기화는 Notion → md 단방향이다.
+> `[skip-notion]` 태그는 그 워크플로를 건너뛰게 하던 표시라 지금은 효과가 없다. 기존 자동화(서버 crontab·`merge-develop`·`sync-develop`)가 계속 붙이므로 관례로만 남긴다.
 
 
 
