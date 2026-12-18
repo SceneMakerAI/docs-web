@@ -1352,3 +1352,21 @@ class TestEmptyCalloutIcon:
 
     def test_callout_with_text_unchanged(self):
         assert self._callout("본문") == ":::warning\n⚠️ 본문\n\n- 항목\n:::\n\n"
+
+
+class TestEscapeAsciiPlaceholders:
+    """<host>·<port> 같은 영문 자리표시는 HTML 태그로 해석돼 화면에서 사라지므로 글자로 남긴다."""
+
+    def test_ascii_placeholder_escaped(self):
+        out = n.escape_mdx_angle_brackets("| PUT | http://<host>:<port>/api/v1/video | 수정 |")
+        assert out == "| PUT | http://&lt;host&gt;:&lt;port&gt;/api/v1/video | 수정 |"
+
+    def test_uppercase_placeholder_escaped(self):
+        assert n.escape_mdx_angle_brackets("<HOST_IP>:<PORT>") == "&lt;HOST_IP&gt;:&lt;PORT&gt;"
+
+    def test_standard_html_tags_kept(self):
+        text = "<details>\n<summary><strong>a</strong></summary>\n<table><tbody><tr><td>x<br>y</td></tr></tbody></table>\n</details>"
+        assert n.escape_mdx_angle_brackets(text) == text
+
+    def test_inline_code_untouched(self):
+        assert n.escape_mdx_angle_brackets("`http://<host>:<port>`") == "`http://<host>:<port>`"

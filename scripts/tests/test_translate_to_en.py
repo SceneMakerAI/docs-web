@@ -899,3 +899,27 @@ def test_protect_file_cards_covers_callout_icon():
     protected, store = T._protect_file_cards(body)
     assert "notion-callout-icon" not in protected
     assert T._restore_file_cards(protected, store) == body
+
+
+def test_translate_file_keeps_escaped_ascii_placeholders(tmp_path, monkeypatch):
+    """KR 의 &lt;host&gt; 가 html.unescape 로 <host> 태그가 되면 화면에서 사라진다."""
+    kr = tmp_path / "api.md"
+    kr.write_text('---\ntitle: "규격"\n---\n\n'
+                  '| PUT | http://&lt;host&gt;:&lt;port&gt;/api/v1/video | 수정 |\n'
+                  '| --- | --- | --- |\n\n'
+                  '예시 `curl http://<host>:<port>` 와 <strong>굵게</strong>\n',
+                  encoding="utf-8")
+    out = tmp_path / "en.md"
+
+    def fake_deepl(text):
+        return text.replace("규격", "Spec").replace("수정", "Update").replace("예시", "Example").replace("와", "and").replace("굵게", "bold")
+
+    monkeypatch.setattr(T, "translate_with_deepl", fake_deepl)
+    monkeypatch.setattr(T, "translate_with_deepl_plain", fake_deepl)
+    monkeypatch.setattr(T, "kr_to_en_path", lambda p: str(out))
+    T.translate_file(str(kr), {})
+
+    en = out.read_text(encoding="utf-8")
+    assert "http://&lt;host&gt;:&lt;port&gt;/api/v1/video" in en
+    assert "`curl http://<host>:<port>`" in en
+    assert "<strong>bold</strong>" in en
