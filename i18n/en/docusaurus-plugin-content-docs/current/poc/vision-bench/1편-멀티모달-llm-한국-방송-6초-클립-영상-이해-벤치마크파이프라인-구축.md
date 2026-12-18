@@ -27,7 +27,7 @@ graph LR
 ```
 
 - **The three API types verified in this section:** `poc-vision-bench` **API:**
-  .1 **Status Query** : `/healthz`
+  1. **Status Query** : `/healthz`
 
   1. **Single call** : `/chat`
 

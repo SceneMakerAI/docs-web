@@ -149,9 +149,7 @@ services:
 ### 4.1 Attu Configuration
 
 - Open the AWS firewall
-- Access: http://<host_ip>
-
-:8000/
+- Access: http://<host_ip>:8000/
 - Since they are isolated from each other via Docker, 127.0.0.1 will not work.
 
 ![image](/img/install/milvus-설치-aws-linux-docker-compose/img-00.png)
@@ -161,5 +159,4 @@ services:
 ```javascript
 # Regular Backups Are Necessary
 > /usr/service/milvus-standalone/volumes
-```</host_ip>
-
+```

@@ -156,7 +156,7 @@ Entry point:
 </tr>
 </tbody></table>
 
-## 2.2 Directory / Output Structure
+### 2.2 Directory / Output Structure
 
 ```
 output/
@@ -356,7 +356,7 @@ Since Whisper is trained on different amounts of data for each language, lower t
 
 **Why is this effective?** — The primary cause of Whisper hallucinations is **generating subtitle patterns learned from silence/BGM segments** (`ご視聴ありがとうございました`, `Thanks for watching`, etc.). This problem disappears entirely when only speech segments are input. Industry-standard tools like WhisperX and stable-ts follow the same pattern.
 
-#### Gate 2 — MIN_LOGPROB (-1.0)
+##### Gate 2 — MIN_LOGPROB (-1.0)
 
 <table>
 <tbody>
@@ -392,7 +392,7 @@ Since Whisper is trained on different amounts of data for each language, lower t
 
 > Unlike the deprecated gate `no_speech_prob`, `avg_logprob` is less sensitive to BGM/denoise residuals → fewer false positives.
 
-#### Gate 3 — LID_TRUST_PROB (0.5)
+##### Gate 3 — LID_TRUST_PROB (0.5)
 
 <table>
 <tbody>
@@ -427,7 +427,7 @@ If we had used the original LID result as-is, it would have transcribed as Germa
 
 ---
 
-#### Gate 4 — dual transcribe + MIN_DUAL_LOGPROB (-0.6)
+##### Gate 4 — dual transcribe + MIN_DUAL_LOGPROB (-0.6)
 
 <table>
 <tbody>
@@ -463,7 +463,7 @@ If we had used the original LID result as-is, it would have transcribed as Germa
 
 ---
 
-#### Gate 5 — Korean character ratio gate (30%)
+##### Gate 5 — Korean character ratio gate (30%)
 
 <table>
 <tbody>
