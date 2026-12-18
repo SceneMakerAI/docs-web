@@ -1370,3 +1370,15 @@ class TestEscapeAsciiPlaceholders:
 
     def test_inline_code_untouched(self):
         assert n.escape_mdx_angle_brackets("`http://<host>:<port>`") == "`http://<host>:<port>`"
+
+
+class TestTildeInsideHtmlTable:
+    """HTML 표 안은 마크다운으로 해석되지 않아 '\\~' 의 백슬래시가 화면에 그대로 보인다."""
+
+    def test_tilde_in_html_table_not_escaped(self):
+        text = "<table><tbody><tr><td>1회~9회</td></tr></tbody></table>"
+        assert n.escape_single_tildes(text) == text
+
+    def test_tilde_outside_table_still_escaped(self):
+        text = "1회~9회\n\n<table><tbody><tr><td>a~b</td></tr></tbody></table>\n\nc~d"
+        assert n.escape_single_tildes(text) == "1회\\~9회\n\n<table><tbody><tr><td>a~b</td></tr></tbody></table>\n\nc\\~d"
