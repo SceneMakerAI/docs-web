@@ -12,7 +12,7 @@ last_update:
 - GPU encoding/decoding is provided by the NVIDIA **driver**. The CUDA toolkit is not required; `nvidia-smi` support is sufficient.
 - The default ffmpeg included in distributions (via apt, etc.) usually has nvenc disabled. You must obtain a build with nvenc enabled or compile it yourself.
 
- ## 2. Prerequisites
+## 2. Prerequisites
 
 ```javascript
 # Checking GPU/Driver Operation
@@ -98,7 +98,7 @@ NVENC OK
 - If `Driver does not support the required nvenc API version. Required: X.Y` appears, either update your driver or download an **older build** (BtbN’s `autobuild-YYYY-MM-DD` releases by date). 
 - Use a sufficiently large test input, such as 1280x720 (very small inputs may trigger false positives due to falling below the NVENC minimum resolution).
 
- ## 5. Basic Usage Patterns
+## 5. Basic Usage Patterns
 
 Perform decoding, scaling, and encoding entirely on the GPU:
 
@@ -124,7 +124,7 @@ Frequently Used Options
 - `preset p1` (Fast) ~ `p7` (High Quality), `tune ll` / `ull`  : nvenc quality/speed
 - `gpu 0`  or `hwaccel_device 1`  : Specify the GPU to use
 
- ## 6. For Verification — GPU Engine Utilization
+## 6. For Verification — GPU Engine Utilization
 
 The “GPU-Util(%)” value in `nvidia-smi` refers to compute cores (SMs), so it appears low during hardware transcoding. The actual encoder/decoder utilization is:
 
@@ -132,7 +132,7 @@ The “GPU-Util(%)” value in `nvidia-smi` refers to compute cores (SMs), so it
 > nvidia-smi dmon -s u    # View the "enc" and "dec" columns
 ```
 
- ###**Cautions/Pitfalls (General)**
+### **Cautions/Pitfalls (General)**
 
 - The default ffmpeg included in most distributions often has nvenc disabled → Check this first in step 4.
 - If the ffmpeg build is newer than the driver, nvenc will be rejected → Upgrade the driver or use an older ffmpeg build.

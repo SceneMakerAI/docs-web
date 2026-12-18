@@ -218,7 +218,7 @@ nvme0n1 Amazon Elastic Block Store        300G
 nvme1n1 Amazon EC2 NVMe Instance Storage  3.5T
 ```
 
- #### 2. Disk Formatting and Mounting
+#### 2. Disk Formatting and Mounting
 
 ```shell
 > sudo mkfs.xfs -f /dev/nvme1n1
@@ -306,7 +306,7 @@ drwxr-xr-x. 4 root root    92 May 19 18:45 hub
 drwxr-xr-x. 4 root root    59 May 19 17:28 xet
 ```
 
- ### Installing VLLM
+### Installing VLLM
 
 Since VLLM requires many package dependencies, it is recommended to install the packages in an isolated UV environment.
 
@@ -558,7 +558,7 @@ vllm serve /mnt/nvme/models/Qwen3-Omni-30B-A3B-Instruct \
     --trust-remote-code
 ```
 
- ### Service Registration
+### Service Registration
 
 **Note:** To use audio input, `--limit-mm-per-prompt` must include `audio`, and the audio dependencies listed above must be installed in the venv.
 

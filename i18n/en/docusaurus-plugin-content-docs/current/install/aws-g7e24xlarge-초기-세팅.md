@@ -55,7 +55,7 @@ nvme2n1 Amazon EC2 NVMe Instance Storage  3.5T
 - `nvme0n1`: EBS root volume (500 GB)
 - `nvme1n1`, `nvme2n1`: Local NVMe Instance Store (3.5 TB each) — RAID 0 target
 
- #### **3-2. Configuring RAID 0**
+#### **3-2. Configuring RAID 0**
 
 ```bash
 > mdadm --create /dev/md0 --level=0 --raid-devices=2 /dev/nvme1n1 /dev/nvme2n1

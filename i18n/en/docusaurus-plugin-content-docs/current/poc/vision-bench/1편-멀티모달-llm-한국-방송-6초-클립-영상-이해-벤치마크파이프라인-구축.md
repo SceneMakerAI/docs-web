@@ -90,7 +90,7 @@ graph LR
 | **Preprocessing Output Size** | 6-second MP4 (~1–3 MB per clip) | 3 JPG frames + WAV (~hundreds of KB per clip) |
 | **Hallucination Impact** | Video and audio alignment and context naturally preserved | Possible motion gaps between keyframes |
 
- ##3. Testing
+## 3. Testing
 
 ##### Testing Method
 
@@ -109,7 +109,7 @@ Verify the **basic operation** of Client → API Server → vLLM through the fol
 
    1. Video + prompt 
 
-   .1 Blackout only the video (same prompt as “Video + Prompt”) to verify audio is reflected
+   1. Blackout only the video (same prompt as “Video + Prompt”) to verify audio is reflected
 
 4. **Batch inference call** (`/chat/batch` )
    - Send multiple clips (“Video + Prompt”) in a single request to verify batch processing
@@ -242,11 +242,12 @@ done
 
 A lightweight server that receives analysis requests and forwards them to the vLLM. The entry points are `src/app.py` (`PYTHONPATH=src uv run uvicorn app:app --port 8001`). The interactive API documentation is provided via `/docs` (Swagger), `/redoc`, and `/openapi.json`.
 
- ####3.2.1. Design
+#### 3.2.1. Design
 
 - The server `poc-vision-bench` is a **thin gateway** (FastAPI) in front of the vLLM `/v1/chat/completions`.
 - Inference is handled exclusively by the vLLM; the server passes the request body through without modification, adding **only three elements**.
-  .1 Semaphore concurrency gate
+  
+  1. Semaphore concurrency gate
 
   1. Batch NDJSON streaming (real-time verification)
 
@@ -273,12 +274,12 @@ A lightweight server that receives analysis requests and forwards them to the vL
 | `VLLM_TIMEOUT_SECONDS` | 600s | Upstream call timeout |
 | `VLLM_ACQUIRE_TIMEOUT_SECONDS` | 300s | Maximum wait time (seconds) for acquiring a semaphore permit. If exceeded, only that request is marked as failed. |
 
- ####3.2.3. Batch NDJSON Streaming
+#### 3.2.3. Batch NDJSON Streaming
 
 - `/chat/batch` receives multiple items, performs fan-out, and streams them one line at a time in **completion order**.
 - Since this is not in the order of input, it is matched using `id`; even if one or two requests fail, the rest continue to process.
 - Backpressure and deadlock prevention: The number of concurrent requests is limited by the semaphore permit. If the permit is full, new requests wait until a slot becomes available. If a disconnected request remains holding a permit, the gateway may freeze, so permits are reclaimed in two steps:
-  .1 The streaming loop checks the connection every 0.5 seconds using `request.is_disconnected()` → If disconnected, it cancels any ongoing operations and immediately returns the permit
+  1. The streaming loop checks the connection every 0.5 seconds using `request.is_disconnected()` → If disconnected, it cancels any ongoing operations and immediately returns the permit
 
   1. For half-open connections where no disconnection signal is received, the permit is reclaimed by causing that specific request to fail via the permit acquisition timeout (`VLLM_ACQUIRE_TIMEOUT_SECONDS`, default 300 seconds).
 

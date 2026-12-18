@@ -32,7 +32,7 @@ Docker version 25.0.14, build 0bab007
 >
 ```
 
- ### 2.2 Installing Docker Compose (Plugin Method)
+### 2.2 Installing Docker Compose (Plugin Method)
 
 The default repository for Amazon Linux 2023 does not include the `docker-compose` plugin.
 
@@ -104,7 +104,7 @@ affc1daa2946   quay.io/coreos/etcd:v3.5.25                "etcd -advertise-cliâ€
 > systemctl enable docker
 ```
 
- #### Restart Milvus
+#### Restart Milvus
 
 Services bundled with Docker Compose often fail to start automatically when the server is shut down and then restarted.
 
@@ -135,7 +135,7 @@ services:
     
 ```
 
- #### Restarting Attu
+#### Restarting Attu
 
 ```javascript
 # Check the "restart always" command below
