@@ -791,8 +791,9 @@ def escape_mdx_angle_brackets(text):
 
 def escape_single_tildes(text):
     """단독 ~ 를 \~ 로 이스케이프. 백틱 인라인 코드·코드 블록 내부는 제외.
-    코드 스팬 안에서 \~ 는 리터럴로 렌더링되므로 이스케이프하면 안 된다."""
-    parts = re.split(r'(```[\s\S]*?```|`[^`\n]+`)', text)
+    코드 스팬 안에서 \~ 는 리터럴로 렌더링되므로 이스케이프하면 안 된다.
+    HTML 표 안도 마크다운으로 해석되지 않아 백슬래시가 그대로 보인다."""
+    parts = re.split(r'(```[\s\S]*?```|`[^`\n]+`|<table>[\s\S]*?</table>)', text)
     result = []
     for i, part in enumerate(parts):
         if i % 2 == 1:  # 백틱 코드 스팬/블록 — 그대로 유지
