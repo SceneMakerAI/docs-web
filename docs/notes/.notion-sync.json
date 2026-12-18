@@ -15,8 +15,8 @@
   },
   "410e15b4-0359-805d-bc77-d2cb3c2bee1e": {
     "file": "docs/notes/faster-whisper-한국어-음성인식-최적화-경험-공유.md",
-    "last_edited": "2026-11-06T04:47:00.000Z",
-    "content_hash": "192cea9b3ae9747881324335a653ee03ffab01667995815cf494a08277100051",
+    "last_edited": "2026-12-18T06:53:00.000Z",
+    "content_hash": "ba1c657932c14b11c0d8adfa18f5f2e9e68985de30a633a7066201f500edbd20",
     "order": 3,
     "parent_id": null
   },
@@ -43,15 +43,15 @@
   },
   "410e15b4-0359-80b5-b0cb-d0025d5ba18c": {
     "file": "docs/notes/숏폼-자동-생성-파이프라인-해설-1.md",
-    "last_edited": "2026-11-06T04:47:00.000Z",
-    "content_hash": "d6a0ce8bff3b94066e15ed2db0c86c81ab374598f83908f5379c47ed1d783f09",
+    "last_edited": "2026-12-18T06:53:00.000Z",
+    "content_hash": "4fa49bdc2236115adb3ea40e3cfaca2ca3e6144f4a616e5d58c45ead92f9dab7",
     "order": 7,
     "parent_id": null
   },
   "410e15b4-0359-80b8-b155-c98e0559731e": {
     "file": "docs/notes/숏폼-자동-생성-파이프라인-해설-2.md",
-    "last_edited": "2026-11-06T04:47:00.000Z",
-    "content_hash": "ef244e22b2e6c3f7a8d618be30a8d01e1a420d737af1d31e41450b8c1c7a4274",
+    "last_edited": "2026-12-18T06:53:00.000Z",
+    "content_hash": "16e643b07386ddde3f65b7c4a80be45424a85bc4368225bf53ba0bdde46e16f6",
     "order": 8,
     "parent_id": null
   },
@@ -85,8 +85,8 @@
   },
   "410e15b4-0359-803c-828c-f95635e539e8": {
     "file": "docs/notes/오픈-소스-기여-종합-가이드-1건.md",
-    "last_edited": "2026-11-06T04:47:00.000Z",
-    "content_hash": "813ebc2c45e1f2369ae2b4d9dd704e49df381b1557500d86433a3a11d5c9d86d",
+    "last_edited": "2026-12-18T06:53:00.000Z",
+    "content_hash": "043c4e90b3b6c7c71a047c3c675b7590cbae2c10f13136b8562aebc6774d9d79",
     "order": 13,
     "parent_id": null
   },
