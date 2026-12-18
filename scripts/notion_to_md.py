@@ -764,6 +764,11 @@ def block_to_markdown(block, slug, image_counter, item_num=1):
     return ""
 
 
+_HTML_TAGS = set("""a abbr b blockquote br caption code col colgroup dd del details div dl dt em figcaption figure
+h1 h2 h3 h4 h5 h6 hr i img ins kbd li mark ol p pre s small span strong sub summary sup table tbody td tfoot th
+thead tr u ul""".split())
+
+
 def escape_mdx_angle_brackets(text):
     """<한글> 같이 비 ASCII를 포함한 꺾쇠 패턴을 MDX가 태그로 해석하지 않도록 이스케이프.
     코드 블록(```...```) 및 인라인 코드(`...`) 내부는 건너뜀."""
@@ -773,7 +778,14 @@ def escape_mdx_angle_brackets(text):
         if i % 2 == 1:  # 코드 스팬/블록 — 그대로 유지
             result.append(part)
         else:
-            result.append(re.sub(r'<([^>\n]*[^\x00-\x7F\n][^>\n]*)>', r'&lt;\1&gt;', part))
+            part = re.sub(r'<([^>\n]*[^\x00-\x7F\n][^>\n]*)>', r'&lt;\1&gt;', part)
+            # <host>:<port> 같은 영문 자리표시도 태그로 해석돼 화면에서 사라진다
+            part = re.sub(
+                r'<(/?)([A-Za-z][\w-]*)>',
+                lambda m: m.group(0) if m.group(2).lower() in _HTML_TAGS else f'&lt;{m.group(1)}{m.group(2)}&gt;',
+                part,
+            )
+            result.append(part)
     return ''.join(result)
 
 

@@ -379,6 +379,21 @@ def _rejoin_blockquote_markers(body):
     return _rejoin_marker_tags(body, "BQ", sep="")
 
 
+_HTML_TAGS = set("""a abbr b blockquote br caption code col colgroup dd del details div dl dt em figcaption figure
+h1 h2 h3 h4 h5 h6 hr i img ins kbd li mark ol p pre s small span strong sub summary sup table tbody td tfoot th
+thead tr u ul""".split())
+
+
+def _escape_ascii_placeholders(body):
+    """html.unescape 가 되살린 <host>·<port> 같은 자리표시를 글자로 되돌린다 (태그로 해석되면 화면에서 사라짐).
+    인라인 코드·코드블록이 복원되기 전에 호출해야 코드 안은 건드리지 않는다."""
+    return re.sub(
+        r'<(/?)([A-Za-z][\w-]*)>',
+        lambda m: m.group(0) if m.group(2).lower() in _HTML_TAGS else f'&lt;{m.group(1)}{m.group(2)}&gt;',
+        body,
+    )
+
+
 def _protect_inline_code(body):
     store = {}
     result = []
@@ -877,6 +892,7 @@ def translate_file(kr_path, hashes):
     en_body = re.sub(r'(<br>)\n\n(?=[^|\n])', r'\1', en_body)
     en_body = re.sub(r'\n{3,}', '\n\n', en_body)
     en_body = _drop_stray_bold_closer(en_body)
+    en_body = _escape_ascii_placeholders(en_body)
     en_body = _restore_inline_code(en_body, inline_store)
     en_body = _restore_code_blocks(en_body, code_store)
     en_body = _return_blockquote_marker_to_line_start(en_body)
