@@ -50,7 +50,7 @@ The nodes in the graph pass work through a shared **state**. Each node reads wha
 In scheduling, “found but none available” is a common outcome. There may be no scenes matching the query in that episode. Therefore, we distinguish between **Empty** and **Failed**.
 
 - **“Empty” is a normal termination.** Candidate collection, scene selection, and segment cutting leave an “End” marker in the status if there are no results. The graph checks each node for this marker; if present, it skips subsequent nodes and terminates immediately. That episode ends without clips, and other episodes are not affected.
-- **If there is no source material, it is a failure.**If even one of the sequence, scene, cut, or line of dialogue is missing in an episode, it is considered an incompletely analyzed episode. In this case, it does not proceed with an empty lineup but ends in failure. This is to ensure that “no matching scene” and “no content to view” are not treated as the same result.
+- **If there is no source material, it is a failure.** If even one of the sequence, scene, cut, or line of dialogue is missing in an episode, it is considered an incompletely analyzed episode. In this case, it does not proceed with an empty lineup but ends in failure. This is to ensure that “no matching scene” and “no content to view” are not treated as the same result.
 - **A single failure stops at that point.** Scene selection calls the model simultaneously for each sequence, and segment cutting calls it for each scene group. Even if one of them fails, the rest proceed as usual. The failed item is handled according to the method defined for each step.
   - If query interpretation fails, the process proceeds by using the query itself as the basis, without any filtering conditions.
 

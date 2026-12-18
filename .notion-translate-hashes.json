@@ -220,7 +220,7 @@
     "frontmatter_hash": "4cd87bcfc3e45e4e01c8689ae219d537af44ce8fe149ecf58d9c0b0a493884d9"
   },
   "docs/guide/외부-연동-규격.md": {
-    "body_hash": "7491ad5036e5d2dfa3538deeae5252820b73834f79eb6ac8ec65447594a90e47",
+    "body_hash": "300e03cdf828fa5987ed55da728672bf9145fa321a38d38a29081264eca98598",
     "slug": "2",
     "sidebar_position": "2",
     "frontmatter_hash": "d57d1d32b3c208c502ca860a7d29f6396305b0d01f71b070f40fdafa1f9eba47"
@@ -280,10 +280,10 @@
     "frontmatter_hash": "0d2e729441a3e9915403162fadc1006bab1a6ba9527230a9c2eb54f4ee93c51b"
   },
   "docs/notes/faster-whisper-한국어-음성인식-최적화-경험-공유.md": {
-    "body_hash": "192cea9b3ae9747881324335a653ee03ffab01667995815cf494a08277100051",
+    "body_hash": "ba1c657932c14b11c0d8adfa18f5f2e9e68985de30a633a7066201f500edbd20",
     "slug": "3",
     "sidebar_position": "3",
-    "frontmatter_hash": "0fc24d0e65d8d3c4635af4baadb1700052ebf941fb781563bd7c52f60bcfa2b6"
+    "frontmatter_hash": "23897ea635ea246872be0decc05f99a192881c4df89d6ecea4776049a59c0653"
   },
   "docs/notes/langgraph-기반-방송-워크플로우-설계.md": {
     "body_hash": "610a358d8d052be4b85dbb836b45ef015681d86cde888b63f1ed764371490837",
@@ -328,22 +328,22 @@
     "frontmatter_hash": "881db5b342e32984992ee9e440320471fb4c3afbd2f3ef9c5ad719d5ff3b8197"
   },
   "docs/notes/숏폼-자동-생성-파이프라인-해설-1.md": {
-    "body_hash": "d6a0ce8bff3b94066e15ed2db0c86c81ab374598f83908f5379c47ed1d783f09",
+    "body_hash": "4fa49bdc2236115adb3ea40e3cfaca2ca3e6144f4a616e5d58c45ead92f9dab7",
     "slug": "7",
     "sidebar_position": "7",
-    "frontmatter_hash": "4a6a904f8c5681c5fd6a27236d558ce56a97a53d956886b32a9ccb202c9d5d13"
+    "frontmatter_hash": "791e4943053c9d612b02a26272c9110af960d996981112121da2c926a4cbabb6"
   },
   "docs/notes/숏폼-자동-생성-파이프라인-해설-2.md": {
-    "body_hash": "ef244e22b2e6c3f7a8d618be30a8d01e1a420d737af1d31e41450b8c1c7a4274",
+    "body_hash": "16e643b07386ddde3f65b7c4a80be45424a85bc4368225bf53ba0bdde46e16f6",
     "slug": "8",
     "sidebar_position": "8",
-    "frontmatter_hash": "2f009043b2373cd069a2d2d7e40ffae24f6997ba24e8ca06b914ff7aa727824e"
+    "frontmatter_hash": "848724c3a2492a3b2ef47fe521a081fa977e1588acf8ca1d14aae10ce45689d2"
   },
   "docs/notes/오픈-소스-기여-종합-가이드-1건.md": {
-    "body_hash": "813ebc2c45e1f2369ae2b4d9dd704e49df381b1557500d86433a3a11d5c9d86d",
+    "body_hash": "043c4e90b3b6c7c71a047c3c675b7590cbae2c10f13136b8562aebc6774d9d79",
     "slug": "13",
     "sidebar_position": "13",
-    "frontmatter_hash": "a7038f88bc5a5c0e9ce211cc61cafeed23ec08f84fe45eebb7a18187979f6682"
+    "frontmatter_hash": "8535b943ccd45d60ae599ea0bbbc8061dc3e641ffb2be821435c80e0359a0c4c"
   },
   "docs/notes/오픈소스-생태계-기여-실적-보고-1건.md": {
     "body_hash": "be085e72187d7a5e06267c1b24863a00f407bfb90b902b87e4c5038266a89c6c",
@@ -406,10 +406,10 @@
     "frontmatter_hash": "e0c191abff9acc57b76edc9f9037341c5668bcb02c47afbbc663824715b514f6"
   },
   "docs/achievement/2026-adip-국제학술대회-논문-발표-spie.md": {
-    "body_hash": "cd0abe8c6fc6629ca63b17b40e60ad0ca27b762faba877ac3fce98236b945c77",
+    "body_hash": "32a463e7f8c21dfcf0eca8d3f4d83c7a1d511d499c1146a6a8225d665809edff",
     "slug": "6",
     "sidebar_position": "6",
-    "frontmatter_hash": "b48d70f194761639561b1281eed46a347abc96716cf77a3cef10e9dfce10d8f1"
+    "frontmatter_hash": "ff8047771b33b7631e5c7596369680c136b00674e477c77b46801d8612c9d2ba"
   },
   "docs/guide/scenemakerai-기본-ui-사용-설명서.md": {
     "body_hash": "c12ef1da482bfa9c973686861c7491def2247dbda497e5f7764bfb002430eb95",

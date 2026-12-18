@@ -3,7 +3,7 @@ title: "Paper Presentation at the 2026 ADIP International Conference (SPIE)"
 sidebar_position: 6
 slug: "6"
 last_update:
-  date: 2026-11-18
+  date: 2026-12-18
 ---
 
 ##### Presentation Information

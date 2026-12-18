@@ -3,7 +3,7 @@ title: "Sharing My Experience with Optimizing \"faster-whisper\" for Korean Spee
 sidebar_position: 3
 slug: "3"
 last_update:
-  date: 2026-11-06
+  date: 2026-12-18
 ---
 
 ### Introduction
@@ -172,7 +172,7 @@ As a result, **RTF ≈ 0.042** — one hour of input is processed in approximate
 
 The silent stream works thanks to `vad_filter=True`. Since the internal VAD skips entire segments filled with 0s, even when a full-length stream is fed in, the actual computation is limited to the utterances in that language.
 
-#### Conclusion
+### Conclusion
 
 ---
 
@@ -189,7 +189,7 @@ The parameters listed in the official documentation accounted for only half of t
 
 ---
 
-#### Preview of the Next Post
+### Preview of the Next Post
 
 I plan to write about building the RAG pipeline, as well as the voice analysis process and results.
 
