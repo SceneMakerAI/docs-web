@@ -23,8 +23,8 @@ OFAT considers only one axis. However, actual operational values apply **multipl
 
 However, **changing the prompt and sampling simultaneously disrupts the effects**. Therefore, we **separate the process into two stages**, addressing one factor at a time.
 
-1. **Sampling Combinations**: We fix the **same prompt** used in Part 2 and vary only the sampling parameters to find the optimal sampling
-2method. **Prompt Combinations**: We fine-tune the prompt based on the optimal sampling method from Step 1 to finalize the configuration.
+1. **Sampling Combinations**: We fix the **same prompt** used in Part 2 and vary only the sampling parameters to find the optimal sampling method.
+2. **Prompt Combinations**: We fine-tune the prompt based on the optimal sampling method from Step 1 to finalize the configuration.
 
 As in Part 2, we evaluate the combinations based on **metrics that can be determined solely from the output**: completion rate, degeneration (heterogeneous characters, incompleteness, repetition), coverage, and inference cost.
 

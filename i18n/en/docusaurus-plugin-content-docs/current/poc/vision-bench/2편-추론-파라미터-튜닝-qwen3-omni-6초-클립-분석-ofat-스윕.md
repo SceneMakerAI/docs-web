@@ -23,10 +23,10 @@ SceneMaker’s video clip analysis aims to **reliably extract visual and auditor
 
 **Stability is key**. If the output is inconsistent, the quality score cannot be trusted. During the first round of validation, four patterns of quality degradation that threaten this were intermittently detected.
 
-1. **Premature EOS**: Outputs an EOS (end-of-sentence) token right from the first token, causing the content to end as an empty string. This occurs when the model “runs out of things to say” and closes immediately
-2, often due to excessive constraints from a strict JSON schema. **Text Degeneration**: The model loses its normal probability distribution, spews out random characters and system tokens, and crashes before completing the JSON.(Gibberish Generation)
-3... **Repetition Loop**: The model gets stuck in a probability trap, repeatedly generating the same words,
-4items, or JSON structures... **Runaway / Incomplete**: Fails to produce a termination token and continues generating up to `max_tokens` (512), resulting in the JSON being truncated before completion (`finish_length`). This is the exact opposite failure of early termination.
+1. **Premature EOS**: Outputs an EOS (end-of-sentence) token right from the first token, causing the content to end as an empty string. This occurs when the model “runs out of things to say” and closes immediately, often due to excessive constraints from a strict JSON schema.
+2. **Text Degeneration**: The model loses its normal probability distribution, spews out random characters and system tokens, and crashes before completing the JSON (Gibberish Generation).
+3. **Repetition Loop**: The model gets stuck in a probability trap, repeatedly generating the same words, items, or JSON structures.
+4. **Runaway / Incomplete**: Fails to produce a termination token and continues generating up to `max_tokens` (512), resulting in the JSON being truncated before completion (`finish_length`). This is the exact opposite failure of early termination.
 
 This part investigates whether these patterns can be controlled via inference parameters. This is because Part 1 merely observed and identified the four patterns, without addressing whether they could be controlled via parameters.  
 The premise is that the output is fixed to strict JSON Schema. Focusing on prominent issues such as loops and degeneration that occur even under these conditions, this is the initial adjustment phase where we significantly vary the parameters one at a time (OFAT) to determine which ones can be controlled.
@@ -328,7 +328,7 @@ Greedy (0.0) yields inconsistent results from run to run, so it lacks even the a
 
 </details>
 
-detailsop_k and top_p are fine-tuning knobs applied on top of temperature. The results fall into three categories: **over-tightening is detrimental, unrestricted (default) is safe, and top_k 10 yields the single best completion rate**. In contrast, iterations and coverage remain unaffected by any of these knobs.
+top_k and top_p are fine-tuning knobs applied on top of temperature. The results fall into three categories: **over-tightening is detrimental, unrestricted (default) is safe, and top_k 10 yields the single best completion rate**. In contrast, iterations and coverage remain unaffected by any of these knobs.
 
 #### **Key Metrics Comparison Table**
 
@@ -420,7 +420,7 @@ detailsop_k and top_p are fine-tuning knobs applied on top of temperature. The r
 
 </details>
 
-detailsenalty was confirmed to be a lever that significantly boosts completion rates at temperature 0.7. Simply changing freq from 0.0 to 0.5 increased the completion rate from 90% to 99.6% and reduced penalty from 7.0% to 2.0%. However, as the intensity increases, sound coverage decreases proportionally (88% → 79% → 65% → 43%), and it is impossible to determine from the numbers alone whether this reduction represents the removal of redundancy or the loss of information.
+Penalty was confirmed to be a lever that significantly boosts completion rates at temperature 0.7. Simply changing freq from 0.0 to 0.5 increased the completion rate from 90% to 99.6% and reduced penalty from 7.0% to 2.0%. However, as the intensity increases, sound coverage decreases proportionally (88% → 79% → 65% → 43%), and it is impossible to determine from the numbers alone whether this reduction represents the removal of redundancy or the loss of information.
 
 #### **Key Metrics Comparison Table**
 
