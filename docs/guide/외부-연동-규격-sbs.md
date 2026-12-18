@@ -63,8 +63,7 @@ Content-Type: application/json
 <td>int</td>
 <td>X</td>
 <td>N/A</td>
-<td>최초에는 발급(-100 값)이고, 이후에는 Key 값으로 사용
-한개의 게임(영상 전체-1회\~9회)를 관리하는 Key</td>
+<td>최초에는 발급(-100 값)이고, 이후에는 Key 값으로 사용<br>한개의 게임(영상 전체-1회~9회)를 관리하는 Key</td>
 </tr>
 <tr>
 <td>file_path</td>
@@ -106,37 +105,28 @@ Content-Type: application/json
 <td>String</td>
 <td>O</td>
 <td>“N”</td>
-<td>N = VOD 모드, 영상 전체를 넣고 한번에 분석할 경우
-Y = Stream 모드, 영상 일부를 지속적으로 넣을 경우</td>
+<td>N = VOD 모드, 영상 전체를 넣고 한번에 분석할 경우<br>Y = Stream 모드, 영상 일부를 지속적으로 넣을 경우</td>
 </tr>
 <tr>
 <td>stream_id</td>
 <td>String</td>
 <td>X</td>
 <td>N/A</td>
-<td data-notion-bg="red_background">잘라진 영상의 고유값
-stream_mode=stream 일 경우에는 필수
-stream_mode=vod 일 경우에는 무시
-우리가 만들 것인가? 아니면 고객사에서 받아서 우리가 쓸 것인가?</td>
+<td>잘라진 영상의 고유값<br>stream_mode=stream 일 경우에는 필수<br>stream_mode=vod 일 경우에는 무시<br><span data-notion-bg="red_background">우리가 만들 것인가? 아니면 고객사에서 받아서 우리가 쓸 것인가?</span></td>
 </tr>
 <tr>
 <td>stream_last</td>
 <td>String</td>
 <td>X</td>
 <td>Y</td>
-<td>stream_mode=’Y’ 일 경우 
-stream 의 마지막 영상임을 알림. 
-서버 측은 Y를 받으면 해당 v_id 의 stream 을 더 이상 받지 않는다.</td>
+<td>stream_mode=’Y’ 일 경우 <br>stream 의 마지막 영상임을 알림. <br>서버 측은 Y를 받으면 해당 v_id 의 stream 을 더 이상 받지 않는다.</td>
 </tr>
 <tr>
 <td>forced_yn</td>
 <td>String</td>
 <td>X</td>
 <td>“Y”</td>
-<td>Y|N
-vod 모드 : v_id 로 영상이 있을 경우 기존 영상을 지우고 다시 분석
-stream 모드: v_id, stream_id 로 영상이 있을 경우 기존 영상을 지우고 다시 분석
-Stream_mode 에서 stream_id=a,b,c,d 까지 온 상태에서 b를 지울 경우에 이후를 다 지운다.</td>
+<td>Y|N<br>vod 모드 : v_id 로 영상이 있을 경우 기존 영상을 지우고 다시 분석<br>stream 모드: v_id, stream_id 로 영상이 있을 경우 기존 영상을 지우고 다시 분석<br>Stream_mode 에서 stream_id=a,b,c,d 까지 온 상태에서 b를 지울 경우에 이후를 다 지운다.</td>
 </tr>
 </tbody></table>
 
@@ -147,7 +137,7 @@ Stream_mode 에서 stream_id=a,b,c,d 까지 온 상태에서 b를 지울 경우�
 | --- | --- | --- |
 | 접수됨 (vod) | 200 | `{"v_id": 202, "stream_id": "VOD", "code": 0, "result": "OK"}` |
 | 접수됨(stream) | 200 | `{"v_id": 202, "stream_id": "333", "code": 0, "result": "OK"}` |
-| 처리량 초과 | 200 | `{"v_id": 202, "code": -1, "result": "busy, retry later"}`   |
+| 처리량 초과 | 200 | `{"v_id": 202, "code": -1, "result": "busy, retry later"}` |
 | 요청 형식 오류 | 422 | 표준 검증 오류 |
 
 
@@ -239,7 +229,7 @@ Content-Type: application/json
 | 필드 | 타입 | 필수 | 설명 |
 | --- | --- | --- | --- |
 | `v_id` | int | O | 검색 대상 영상 |
-| stream_id | String | X | 영상의 stream_id. 서버는 받은 stream_id 를 그대로 return 검색시 해당 스트림만 검색하는 용도는 아님 |
+| stream_id | String | X | 영상의 stream_id. 서버는 받은 stream_id 를 그대로 return<br>검색시 해당 스트림만 검색하는 용도는 아님 |
 | `query` | String | O | 찾고 싶은 장면을 문장으로. "홈런", "역전 장면" 등 |
 | `callback_url` | String | X | 검색 결과를 Callback 으로 받고 싶을 때 |
 
